@@ -1,0 +1,477 @@
+{
+  "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "initialPrice",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isStale",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "isMissing",
+          "type": "bool"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "deviation",
+          "type": "uint256"
+        }
+      ],
+      "name": "OracleStateChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newPrice",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "PriceUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "currentPrice",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "deviationPercent",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "forceUpdateTimestamp",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getLastUpdateTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPrice",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getRawPrice",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isMissing",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isStale",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lastUpdateTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resetToNormal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_deviationPercent",
+          "type": "uint256"
+        }
+      ],
+      "name": "setDeviation",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "_isMissing",
+          "type": "bool"
+        }
+      ],
+      "name": "setMissingMode",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bool",
+          "name": "_isStale",
+          "type": "bool"
+        }
+      ],
+      "name": "setStaleMode",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "newPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "updatePrice",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xc52a8dc89c80d0a0fda32051624b561306399ada47f0e6163b2dbd03c7116745",
+  "receipt": {
+    "to": null,
+    "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "contractAddress": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+    "transactionIndex": 0,
+    "gasUsed": "536484",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000080000000000000000000000000000000001000000000000000000000000000000000001000000000000000000000000000000000000020000000000000100000800000000000000000000000000000000400000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000002000000000000000000020000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0xd48a08766ca500bbf999c9488ccdd03a68cb98542c8f92f8e3329cbde6b8a0ce",
+    "transactionHash": "0xc52a8dc89c80d0a0fda32051624b561306399ada47f0e6163b2dbd03c7116745",
+    "logs": [
+      {
+        "transactionIndex": 0,
+        "blockNumber": 7,
+        "transactionHash": "0xc52a8dc89c80d0a0fda32051624b561306399ada47f0e6163b2dbd03c7116745",
+        "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        ],
+        "data": "0x",
+        "logIndex": 0,
+        "blockHash": "0xd48a08766ca500bbf999c9488ccdd03a68cb98542c8f92f8e3329cbde6b8a0ce"
+      }
+    ],
+    "blockNumber": 7,
+    "cumulativeGasUsed": "536484",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "100000000000000000000"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "94a016157d7ccbf3aff1a431c9da434b",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"initialPrice\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isStale\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"isMissing\",\"type\":\"bool\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"deviation\",\"type\":\"uint256\"}],\"name\":\"OracleStateChanged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newPrice\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"name\":\"PriceUpdated\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"currentPrice\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"deviationPercent\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"forceUpdateTimestamp\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getLastUpdateTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getPrice\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getRawPrice\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"isMissing\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"isStale\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"lastUpdateTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"resetToNormal\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_deviationPercent\",\"type\":\"uint256\"}],\"name\":\"setDeviation\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"_isMissing\",\"type\":\"bool\"}],\"name\":\"setMissingMode\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"_isStale\",\"type\":\"bool\"}],\"name\":\"setStaleMode\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"newPrice\",\"type\":\"uint256\"}],\"name\":\"updatePrice\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"getPrice()\":{\"details\":\"Applies adversarial deviation if set\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"title\":\"MockOracle\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"forceUpdateTimestamp()\":{\"notice\":\"Force update timestamp (for testing)\"},\"getLastUpdateTime()\":{\"notice\":\"Get last update timestamp\"},\"getPrice()\":{\"notice\":\"Get the current price with optional deviation applied\"},\"getRawPrice()\":{\"notice\":\"Get the raw price without deviation\"},\"resetToNormal()\":{\"notice\":\"Reset oracle to normal operation\"},\"setDeviation(uint256)\":{\"notice\":\"Set deviation percentage (0-30% as per problem statement)\"},\"setMissingMode(bool)\":{\"notice\":\"Set oracle to missing mode (doesn't respond)\"},\"setStaleMode(bool)\":{\"notice\":\"Set oracle to stale mode (reports outdated timestamps)\"},\"updatePrice(uint256)\":{\"notice\":\"Update the oracle price (simulates normal operation)\"}},\"notice\":\"Simulates an adversarial oracle for testing  ADVERSARIAL BEHAVIORS SIMULATED: 1. Report incorrect values (up to 30% deviation) 2. Provide stale/outdated data 3. Miss updates entirely 4. Provide conflicting values\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/MockOracle.sol\":\"MockOracle\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/MockOracle.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\n/**\\n * @title MockOracle\\n * @notice Simulates an adversarial oracle for testing\\n * \\n * ADVERSARIAL BEHAVIORS SIMULATED:\\n * 1. Report incorrect values (up to 30% deviation)\\n * 2. Provide stale/outdated data\\n * 3. Miss updates entirely\\n * 4. Provide conflicting values\\n */\\ncontract MockOracle is Ownable {\\n    uint256 public currentPrice;\\n    uint256 public lastUpdateTime;\\n    bool public isStale;\\n    bool public isMissing;\\n    uint256 public deviationPercent; // 0-100\\n\\n    event PriceUpdated(uint256 newPrice, uint256 timestamp);\\n    event OracleStateChanged(bool isStale, bool isMissing, uint256 deviation);\\n\\n    constructor(uint256 initialPrice) Ownable(msg.sender) {\\n        currentPrice = initialPrice;\\n        lastUpdateTime = block.timestamp;\\n        isStale = false;\\n        isMissing = false;\\n        deviationPercent = 0;\\n    }\\n\\n    /**\\n     * @notice Update the oracle price (simulates normal operation)\\n     */\\n    function updatePrice(uint256 newPrice) external onlyOwner {\\n        require(!isMissing, \\\"Oracle is set to missing mode\\\");\\n        \\n        currentPrice = newPrice;\\n        \\n        // Only update timestamp if not in stale mode\\n        if (!isStale) {\\n            lastUpdateTime = block.timestamp;\\n        }\\n        \\n        emit PriceUpdated(newPrice, lastUpdateTime);\\n    }\\n\\n    /**\\n     * @notice Get the current price with optional deviation applied\\n     * @dev Applies adversarial deviation if set\\n     */\\n    function getPrice() external view returns (uint256) {\\n        if (isMissing) {\\n            return 0;\\n        }\\n        \\n        if (deviationPercent > 0) {\\n            // Apply random-ish deviation based on block hash\\n            uint256 deviation = (currentPrice * deviationPercent) / 100;\\n            // Use block hash to make it somewhat unpredictable\\n            if (uint256(blockhash(block.number - 1)) % 2 == 0) {\\n                return currentPrice + deviation;\\n            } else {\\n                return currentPrice > deviation ? currentPrice - deviation : 0;\\n            }\\n        }\\n        \\n        return currentPrice;\\n    }\\n\\n    /**\\n     * @notice Get the raw price without deviation\\n     */\\n    function getRawPrice() external view returns (uint256) {\\n        return currentPrice;\\n    }\\n\\n    /**\\n     * @notice Get last update timestamp\\n     */\\n    function getLastUpdateTime() external view returns (uint256) {\\n        if (isStale) {\\n            // Return old timestamp to simulate stale data\\n            return lastUpdateTime - 2 hours;\\n        }\\n        return lastUpdateTime;\\n    }\\n\\n    // ============================================\\n    // ADVERSARIAL SIMULATION CONTROLS\\n    // ============================================\\n\\n    /**\\n     * @notice Set oracle to stale mode (reports outdated timestamps)\\n     */\\n    function setStaleMode(bool _isStale) external onlyOwner {\\n        isStale = _isStale;\\n        emit OracleStateChanged(isStale, isMissing, deviationPercent);\\n    }\\n\\n    /**\\n     * @notice Set oracle to missing mode (doesn't respond)\\n     */\\n    function setMissingMode(bool _isMissing) external onlyOwner {\\n        isMissing = _isMissing;\\n        emit OracleStateChanged(isStale, isMissing, deviationPercent);\\n    }\\n\\n    /**\\n     * @notice Set deviation percentage (0-30% as per problem statement)\\n     */\\n    function setDeviation(uint256 _deviationPercent) external onlyOwner {\\n        require(_deviationPercent <= 30, \\\"Max 30% deviation\\\");\\n        deviationPercent = _deviationPercent;\\n        emit OracleStateChanged(isStale, isMissing, deviationPercent);\\n    }\\n\\n    /**\\n     * @notice Reset oracle to normal operation\\n     */\\n    function resetToNormal() external onlyOwner {\\n        isStale = false;\\n        isMissing = false;\\n        deviationPercent = 0;\\n        lastUpdateTime = block.timestamp;\\n        emit OracleStateChanged(false, false, 0);\\n    }\\n\\n    /**\\n     * @notice Force update timestamp (for testing)\\n     */\\n    function forceUpdateTimestamp() external onlyOwner {\\n        lastUpdateTime = block.timestamp;\\n    }\\n}\\n\",\"keccak256\":\"0x361611f30c15006afef564239b9b45162c49a5a0739abd2fcce18c79b531c61a\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b5060405161085038038061085083398101604081905261002f916100cb565b338061005557604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b61005e8161007b565b50600155426002556003805461ffff1916905560006004556100e4565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6000602082840312156100dd57600080fd5b5051919050565b61075d806100f36000396000f3fe608060405234801561001057600080fd5b506004361061010b5760003560e01c806398d5fdca116100a2578063b7f8832011610071578063b7f88320146101cc578063bb2eabac146101d4578063c8f33c91146101e6578063e2fb8cbe146101ef578063f2fde38b1461020257600080fd5b806398d5fdca1461019f5780639ceb262b146101a75780639d1b464a146101b0578063a8b2cf33146101b957600080fd5b806364dd46ae116100de57806364dd46ae14610156578063715018a6146101695780638d6cc56d146101715780638da5cb5b1461018457600080fd5b8063084a3237146101105780631a26f447146101275780632fb4b6141461014457806364b6eba91461014e575b600080fd5b6001545b6040519081526020015b60405180910390f35b6003546101349060ff1681565b604051901515815260200161011e565b61014c610215565b005b61014c610263565b61014c610164366004610605565b610271565b61014c6102ce565b61014c61017f36600461062e565b6102e2565b6000546040516001600160a01b03909116815260200161011e565b610114610395565b61011460045481565b61011460015481565b61014c6101c7366004610605565b61042e565b610114610491565b60035461013490610100900460ff1681565b61011460025481565b61014c6101fd36600461062e565b6104bb565b61014c610210366004610647565b61054a565b61021d610588565b6003805461ffff191690556000600481905542600255604080518281526020810183905280820192909252516000805160206107088339815191529181900360600190a1565b61026b610588565b42600255565b610279610588565b6003805460ff1916821515908117918290556004546040805160ff938416151581526101009094049092161515602084015290820152600080516020610708833981519152906060015b60405180910390a150565b6102d6610588565b6102e060006105b5565b565b6102ea610588565b600354610100900460ff16156103475760405162461bcd60e51b815260206004820152601d60248201527f4f7261636c652069732073657420746f206d697373696e67206d6f646500000060448201526064015b60405180910390fd5b600181905560035460ff1661035b57426002555b6002546040805183815260208101929092527f945c1c4e99aa89f648fbfe3df471b916f719e16d960fcec0737d4d56bd69683891016102c3565b600354600090610100900460ff16156103ae5750600090565b6004541561042757600060646004546001546103ca9190610686565b6103d491906106b9565b905060026103e36001436106cd565b6103ee9190406106e0565b600003610409578060015461040391906106f4565b91505090565b8060015411610419576000610403565b8060015461040391906106cd565b5060015490565b610436610588565b6003805482151561010090810261ff00198316811793849055600454604051600080516020610708833981519152956102c39560ff948516908516179490049092169192151583529015156020830152604082015260600190565b60035460009060ff16156104b457611c206002546104af91906106cd565b905090565b5060025490565b6104c3610588565b601e8111156105085760405162461bcd60e51b815260206004820152601160248201527026b0bc10199812903232bb34b0ba34b7b760791b604482015260640161033e565b60048190556003546040805160ff80841615158252610100909304909216151560208301528101829052600080516020610708833981519152906060016102c3565b610552610588565b6001600160a01b03811661057c57604051631e4fbdf760e01b81526000600482015260240161033e565b610585816105b5565b50565b6000546001600160a01b031633146102e05760405163118cdaa760e01b815233600482015260240161033e565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561061757600080fd5b8135801515811461062757600080fd5b9392505050565b60006020828403121561064057600080fd5b5035919050565b60006020828403121561065957600080fd5b81356001600160a01b038116811461062757600080fd5b634e487b7160e01b600052601160045260246000fd5b808202811582820484141761069d5761069d610670565b92915050565b634e487b7160e01b600052601260045260246000fd5b6000826106c8576106c86106a3565b500490565b8181038181111561069d5761069d610670565b6000826106ef576106ef6106a3565b500690565b8082018082111561069d5761069d61067056fe7d3ef74ae2bb49ce5e28f0b04139e5af5ffdd79b5b1035c7edfd071eeac70874a2646970667358221220f50aa42e98c9c98f7c1cd1291b0ff0355c36c5eb37a6c8f0bb051865d53d898064736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061010b5760003560e01c806398d5fdca116100a2578063b7f8832011610071578063b7f88320146101cc578063bb2eabac146101d4578063c8f33c91146101e6578063e2fb8cbe146101ef578063f2fde38b1461020257600080fd5b806398d5fdca1461019f5780639ceb262b146101a75780639d1b464a146101b0578063a8b2cf33146101b957600080fd5b806364dd46ae116100de57806364dd46ae14610156578063715018a6146101695780638d6cc56d146101715780638da5cb5b1461018457600080fd5b8063084a3237146101105780631a26f447146101275780632fb4b6141461014457806364b6eba91461014e575b600080fd5b6001545b6040519081526020015b60405180910390f35b6003546101349060ff1681565b604051901515815260200161011e565b61014c610215565b005b61014c610263565b61014c610164366004610605565b610271565b61014c6102ce565b61014c61017f36600461062e565b6102e2565b6000546040516001600160a01b03909116815260200161011e565b610114610395565b61011460045481565b61011460015481565b61014c6101c7366004610605565b61042e565b610114610491565b60035461013490610100900460ff1681565b61011460025481565b61014c6101fd36600461062e565b6104bb565b61014c610210366004610647565b61054a565b61021d610588565b6003805461ffff191690556000600481905542600255604080518281526020810183905280820192909252516000805160206107088339815191529181900360600190a1565b61026b610588565b42600255565b610279610588565b6003805460ff1916821515908117918290556004546040805160ff938416151581526101009094049092161515602084015290820152600080516020610708833981519152906060015b60405180910390a150565b6102d6610588565b6102e060006105b5565b565b6102ea610588565b600354610100900460ff16156103475760405162461bcd60e51b815260206004820152601d60248201527f4f7261636c652069732073657420746f206d697373696e67206d6f646500000060448201526064015b60405180910390fd5b600181905560035460ff1661035b57426002555b6002546040805183815260208101929092527f945c1c4e99aa89f648fbfe3df471b916f719e16d960fcec0737d4d56bd69683891016102c3565b600354600090610100900460ff16156103ae5750600090565b6004541561042757600060646004546001546103ca9190610686565b6103d491906106b9565b905060026103e36001436106cd565b6103ee9190406106e0565b600003610409578060015461040391906106f4565b91505090565b8060015411610419576000610403565b8060015461040391906106cd565b5060015490565b610436610588565b6003805482151561010090810261ff00198316811793849055600454604051600080516020610708833981519152956102c39560ff948516908516179490049092169192151583529015156020830152604082015260600190565b60035460009060ff16156104b457611c206002546104af91906106cd565b905090565b5060025490565b6104c3610588565b601e8111156105085760405162461bcd60e51b815260206004820152601160248201527026b0bc10199812903232bb34b0ba34b7b760791b604482015260640161033e565b60048190556003546040805160ff80841615158252610100909304909216151560208301528101829052600080516020610708833981519152906060016102c3565b610552610588565b6001600160a01b03811661057c57604051631e4fbdf760e01b81526000600482015260240161033e565b610585816105b5565b50565b6000546001600160a01b031633146102e05760405163118cdaa760e01b815233600482015260240161033e565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b60006020828403121561061757600080fd5b8135801515811461062757600080fd5b9392505050565b60006020828403121561064057600080fd5b5035919050565b60006020828403121561065957600080fd5b81356001600160a01b038116811461062757600080fd5b634e487b7160e01b600052601160045260246000fd5b808202811582820484141761069d5761069d610670565b92915050565b634e487b7160e01b600052601260045260246000fd5b6000826106c8576106c86106a3565b500490565b8181038181111561069d5761069d610670565b6000826106ef576106ef6106a3565b500690565b8082018082111561069d5761069d61067056fe7d3ef74ae2bb49ce5e28f0b04139e5af5ffdd79b5b1035c7edfd071eeac70874a2646970667358221220f50aa42e98c9c98f7c1cd1291b0ff0355c36c5eb37a6c8f0bb051865d53d898064736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "getPrice()": {
+        "details": "Applies adversarial deviation if set"
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "title": "MockOracle",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "forceUpdateTimestamp()": {
+        "notice": "Force update timestamp (for testing)"
+      },
+      "getLastUpdateTime()": {
+        "notice": "Get last update timestamp"
+      },
+      "getPrice()": {
+        "notice": "Get the current price with optional deviation applied"
+      },
+      "getRawPrice()": {
+        "notice": "Get the raw price without deviation"
+      },
+      "resetToNormal()": {
+        "notice": "Reset oracle to normal operation"
+      },
+      "setDeviation(uint256)": {
+        "notice": "Set deviation percentage (0-30% as per problem statement)"
+      },
+      "setMissingMode(bool)": {
+        "notice": "Set oracle to missing mode (doesn't respond)"
+      },
+      "setStaleMode(bool)": {
+        "notice": "Set oracle to stale mode (reports outdated timestamps)"
+      },
+      "updatePrice(uint256)": {
+        "notice": "Update the oracle price (simulates normal operation)"
+      }
+    },
+    "notice": "Simulates an adversarial oracle for testing  ADVERSARIAL BEHAVIORS SIMULATED: 1. Report incorrect values (up to 30% deviation) 2. Provide stale/outdated data 3. Miss updates entirely 4. Provide conflicting values",
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 1735,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "currentPrice",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1737,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "lastUpdateTime",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1739,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "isStale",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_bool"
+      },
+      {
+        "astId": 1741,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "isMissing",
+        "offset": 1,
+        "slot": "3",
+        "type": "t_bool"
+      },
+      {
+        "astId": 1743,
+        "contract": "contracts/MockOracle.sol:MockOracle",
+        "label": "deviationPercent",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}
